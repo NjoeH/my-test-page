@@ -1,0 +1,25 @@
+<form id="testForm">
+  <input type="text" name="name" placeholder="Name" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <textarea name="message" placeholder="Message"></textarea>
+  <button type="submit">Send</button>
+</form>
+
+<script>
+document.getElementById('testForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+  const params = new URLSearchParams();
+  for (const pair of data.entries()) {
+    params.append(pair[0], pair[1]);
+  }
+  fetch('https://script.google.com/macros/s/AKfycbwnK619xs-R-oY4WA_T_XdngAKg7s0L5_ICV8FwBUAGOCu7E68GSgLBslzP8cfml2Y/exec', {
+    method: 'POST',
+    body: params
+  })
+  .then(res => res.text())
+  .then(msg => alert(msg))
+  .catch(err => alert('送出失敗: '+err));
+});
+</script>
